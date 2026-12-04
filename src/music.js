@@ -1,8 +1,8 @@
 // Background music: "hai mươi hai (22)" — AMEE x Hứa Kim Tuyền, played through
 // YouTube's embedded player, kept out of sight so only the ♪ button shows.
-// It starts on her first tap and loops for the whole story.
+// It starts on her first tap, from 0:30, and loops back to 0:30 for the whole story.
 
-export function createMusic(videoId) {
+export function createMusic(videoId, startAt = 30) {
   const box = document.createElement("div");
   box.className = "music";
   box.hidden = true;
@@ -24,7 +24,7 @@ export function createMusic(videoId) {
       width: "100%",
       height: "100%",
       videoId,
-      playerVars: { playsinline: 1, loop: 1, playlist: videoId, rel: 0, controls: 1, modestbranding: 1 },
+      playerVars: { playsinline: 1, start: startAt, rel: 0, controls: 1, modestbranding: 1 },
       events: {
         onReady() {
           ready = true;
@@ -32,6 +32,12 @@ export function createMusic(videoId) {
           if (wanted) player.playVideo();
         },
         onStateChange(e) {
+          // Loop back to the chosen start, not to 0:00.
+          if (e.data === window.YT.PlayerState.ENDED) {
+            player.seekTo(startAt, true);
+            player.playVideo();
+            return;
+          }
           playing = e.data === window.YT.PlayerState.PLAYING;
           setUi();
         },

@@ -22,6 +22,7 @@ export const GIFT = {
   sisterName: "Hoa",
   // YouTube video id of the background music: "hai mươi hai (22)" — AMEE x Hứa Kim Tuyền.
   music: "n2iFnPaAsnU",
+  musicStart: 30, // seconds into the song where the music begins (and loops back to)
   senderName: "Thắng",
   // Photos live in /public. Swap in any picture of her (for example, favourites
   // saved from her Instagram) by dropping the file into /public/photos and
@@ -437,7 +438,7 @@ function updateControls() {
   });
 }
 
-const music = createMusic(GIFT.music);
+const music = createMusic(GIFT.music, GIFT.musicStart);
 function openBook() {
   if (state.mode !== "cover") return;
   music.start();
