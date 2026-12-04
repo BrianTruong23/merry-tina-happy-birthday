@@ -98,7 +98,7 @@ export function passportHTML(gift) {
   for (let i = 0; i < STAMPS.length; i += 3) {
     const set = STAMPS.slice(i, i + 3);
     pages.push(`<section class="pp-page pp-visas" aria-label="Con dấu: ${set.map((s) => s[2]).join(", ")}">
-      ${set.map((s, k) => `<div class="pp-slot slot-${k}">${stampSVG(s, i + k)}<img class="pp-snap" src="/photos/${s[6]}" alt="${s[2]}" loading="lazy"/></div>`).join("")}
+      ${set.map((s, k) => `<div class="pp-slot slot-${k}">${stampSVG(s, i + k)}<img class="pp-snap" src="photos/${s[6]}" alt="${s[2]}" loading="lazy"/></div>`).join("")}
       <span class="pp-folio">${pages.length + 1}</span>
     </section>`);
   }

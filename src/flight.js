@@ -4,7 +4,7 @@
 
 import { drawItem, ITEMS } from "./items.js";
 
-const FLIGHT = 46; // seconds of cruising
+const FLIGHT = 26; // seconds of cruising
 const LANDING = 6.5; // seconds of approach and touchdown
 const SKY = [
   [0, "#ee9f72", "#f8d8ae"],

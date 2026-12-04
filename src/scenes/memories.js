@@ -2,7 +2,7 @@ import { layer } from "./shared.js";
 
 // Real photos, taped into each chapter of the notebook. They sit on their own
 // top layer so they never block the drawings, and a tap opens them full size.
-const src = (name) => `/photos/${name}`;
+const src = (name) => `photos/${name}`;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 const polaroid = (file, x, y, w, h, rot, caption) =>

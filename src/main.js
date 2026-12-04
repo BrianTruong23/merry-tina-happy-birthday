@@ -23,9 +23,9 @@ export const GIFT = {
   // saved from her Instagram) by dropping the file into /public/photos and
   // pointing these paths at it.
   photos: {
-    keepsake: "/hoa.png", // the taped photo beside the closed notebook
-    letter: ["/photos/instax-siblings.jpg", "/photos/boston-ponchos.jpg"], // tucked into the letter
-    family: ["/photos/family-group.jpg", "/photos/family-living-room.jpg", "/photos/family-group-laughing.jpg"], // waiting at home
+    keepsake: "hoa.png", // the taped photo beside the closed notebook
+    letter: ["photos/instax-siblings.jpg", "photos/boston-ponchos.jpg"], // tucked into the letter
+    family: ["photos/family-group.jpg", "photos/family-living-room.jpg", "photos/family-group-laughing.jpg"], // waiting at home
   },
   // Each chapter's own photos are taped in by src/scenes/memories.js.
   chapters: [
