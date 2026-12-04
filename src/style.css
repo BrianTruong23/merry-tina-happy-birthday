@@ -2300,3 +2300,97 @@ body:not([data-mode="cover"]) .intro {
     padding: 9px 12px;
   }
 }
+
+/* ─── The family portrait, in 3D ─────────────────────────────────────────── */
+.portrait-block {
+  margin: 44px auto 0;
+  max-width: 980px;
+}
+.portrait {
+  position: relative;
+  margin-top: 12px;
+  aspect-ratio: 2048 / 1366;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #2a0608;
+  border: 10px solid #fffdf6;
+  box-shadow: 0 24px 50px -18px #5e473699;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.portrait .portrait-gl,
+.portrait .portrait-still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portrait-hint {
+  margin: 10px 0 0;
+  font: 11px var(--sans);
+  letter-spacing: 1px;
+  color: #8c7c6a;
+}
+@media (max-width: 720px) {
+  .portrait {
+    border-width: 6px;
+    margin-inline: -6px;
+  }
+}
+
+/* ─── Background music (YouTube's player, small in the corner) ───────────── */
+.music {
+  position: fixed;
+  z-index: 40;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+/* Just the music: the YouTube player itself stays out of sight. */
+.music-frame {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 200px;
+  height: 113px;
+  opacity: 0;
+  pointer-events: none;
+}
+.music-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.music-toggle {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--wine);
+  color: #fbefe3;
+  font-size: 18px;
+  box-shadow: 0 8px 18px -6px #79455199;
+}
+.music.is-playing .music-toggle {
+  animation: music-beat 1.2s ease-in-out infinite;
+}
+@keyframes music-beat {
+  50% { transform: scale(1.08); }
+}
+@media (max-width: 720px) {
+  .music {
+    right: 8px;
+    bottom: 8px;
+  }
+  .music-toggle {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music.is-playing .music-toggle {
+    animation: none;
+  }
+}

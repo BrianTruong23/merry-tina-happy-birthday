@@ -7,6 +7,8 @@ import { createFlight } from "./flight.js";
 import { answer as tiffAnswer, SUGGESTIONS as TIFF_SUGGESTIONS } from "./tiffbot.js";
 import { passportHTML, initPassport } from "./passport.js";
 import { createStage3D, webglAvailable, notesLayer } from "./three/stage3d.js";
+import { createPortrait } from "./three/portrait.js";
+import { createMusic } from "./music.js";
 import { ch1 as ch1_3d } from "./three/ch1.js";
 import { ch2 as ch2_3d } from "./three/ch2.js";
 import { ch3 as ch3_3d } from "./three/ch3.js";
@@ -18,6 +20,8 @@ import { ch7 as ch7_3d } from "./three/ch7.js";
 // ─── PERSONALIZE YOUR GIFT HERE ───────────────────────────────────────────────
 export const GIFT = {
   sisterName: "Hoa",
+  // YouTube video id of the background music: "hai mươi hai (22)" — AMEE x Hứa Kim Tuyền.
+  music: "n2iFnPaAsnU",
   senderName: "Thắng",
   // Photos live in /public. Swap in any picture of her (for example, favourites
   // saved from her Instagram) by dropping the file into /public/photos and
@@ -170,6 +174,11 @@ app.innerHTML = `
       <p id="home-result" class="home-result"></p>
       <div class="vouchers" id="vouchers" aria-label="Phiếu quà tặng"></div>
       <div class="family-photos">${GIFT.photos.family.map((f, i) => `<figure class="fam fam-${i}"><span class="tape"></span><img src="${esc(f)}" alt="Cả nhà ở Việt Nam" loading="lazy"/></figure>`).join("")}</div>
+      <div class="portrait-block">
+        <span class="eyebrow">ẢNH GIA ĐÌNH · 3D</span>
+        <div class="portrait" id="portrait"></div>
+        <p class="portrait-hint">Di chuột hoặc kéo ngón tay để nhìn quanh cả nhà</p>
+      </div>
       <p class="home-sub">Cả nhà đã chờ em. Và trong túi em còn một thứ nữa.</p>
       ${passportHTML(GIFT)}
       <button id="home-replay" class="pill-button">↺ &nbsp;Xem lại câu chuyện</button>
@@ -428,8 +437,10 @@ function updateControls() {
   });
 }
 
+const music = createMusic(GIFT.music);
 function openBook() {
   if (state.mode !== "cover") return;
+  music.start();
   state.paused = false;
   if (reduced) {
     go(0);
@@ -648,6 +659,7 @@ function toggleFlightPause(force) {
   $("#flight-paused").hidden = !v;
   $("#flight-pause").textContent = v ? "▷" : "Ⅱ";
 }
+let portrait = null;
 function goHome(result) {
   flight.stop();
   setMode("home");
@@ -662,6 +674,8 @@ function goHome(result) {
         ? "Xóc vài lần, nên Mẹ nắm tay cả nhà."
         : "Chuyến bay hơi xóc, nhưng cả nhà đều về đến nơi an toàn.";
   $("#home-result").textContent = ride;
+  portrait ||= createPortrait($("#portrait"), "photos/family-portrait.jpg", { reduced: () => reduced });
+  portrait.replayIntro?.();
   renderVouchers(result?.got);
   $("#home-view").scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
   $("#home-title").setAttribute("tabindex", "-1");
